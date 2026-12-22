@@ -33,18 +33,18 @@ Grouped cross-validation (5-Fold) was utilized to prevent feature leakage due to
 
 ## Model Performance Summary (HistGradientBoosting_Default)
 * **Scene Split Validation:**
-  * Mean Absolute Error (MAE): 0.456 °C
-  * Root Mean Squared Error (RMSE): 0.602 °C
-  * R² Score: 0.909
+  * Mean Absolute Error (MAE): 0.456 Â°C
+  * Root Mean Squared Error (RMSE): 0.602 Â°C
+  * RÂ² Score: 0.909
   * Risk Class Accuracy: 91.4%
   * Risk Class Macro F1: 0.909
 * **Zone Split Validation:**
-  * Mean Absolute Error (MAE): 0.705 °C
-  * Root Mean Squared Error (RMSE): 0.909 °C
-  * R² Score: 0.799
+  * Mean Absolute Error (MAE): 0.705 Â°C
+  * Root Mean Squared Error (RMSE): 0.909 Â°C
+  * RÂ² Score: 0.799
   * Risk Class Accuracy: 85.2%
   * Risk Class Macro F1: 0.849
-* **Generalization Gap (Scene vs Zone MAE):** 0.249 °C
+* **Generalization Gap (Scene vs Zone MAE):** 0.249 Â°C
 * **Estimated Model Size:** 0.50 MB
 
 ## Explainability Methodology
@@ -52,7 +52,7 @@ Grouped cross-validation (5-Fold) was utilized to prevent feature leakage due to
 * **Local Importance:** Local explanations are compiled for every single observation. Real human-readable labels are mapped (e.g. "Built Environment Density" instead of "built_surface_mean") to render user-facing risk rationales in the dashboard.
 
 ## Known Limitations
-* LST represents land skin temperature, not ambient air temperature. Skin temperatures on asphalt/concrete often exceed air temperature by 10-15 °C.
+* LST represents land skin temperature, not ambient air temperature. Skin temperatures on asphalt/concrete often exceed air temperature by 10-15 Â°C.
 * Contextual weather features (wind, humidity, air temperature) are simulated context proxies.
 
 ## Disclaimer & Honesty Statement

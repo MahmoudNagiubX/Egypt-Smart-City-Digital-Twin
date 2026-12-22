@@ -88,7 +88,7 @@ def test_roads_with_zones_read_and_attributes():
 
 def test_validation_report():
     """Verify validation report status is ok or ok_with_warnings."""
-    with open(REPORT_PATH, "r") as f:
+    with open(REPORT_PATH, "r", encoding="utf-8") as f:
         report = json.load(f)
     
     assert "status" in report

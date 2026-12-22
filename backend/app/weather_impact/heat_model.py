@@ -87,7 +87,7 @@ def prepare_training_data():
         "secondary_target": "lst_c",
         "evaluation_target": "heat_risk_class"
     }
-    with open(paths.HEAT_MODELS_DIR / "heat_feature_columns_v1.json", "w") as f:
+    with open(paths.HEAT_MODELS_DIR / "heat_feature_columns_v1.json", "w", encoding="utf-8") as f:
         json.dump(feature_config, f, indent=2)
         
     # Save training config
@@ -107,7 +107,7 @@ def prepare_training_data():
             "GradientBoostingRegressor"
         ]
     }
-    with open(paths.HEAT_MODELS_DIR / "heat_training_config_v1.json", "w") as f:
+    with open(paths.HEAT_MODELS_DIR / "heat_training_config_v1.json", "w", encoding="utf-8") as f:
         json.dump(training_config, f, indent=2)
         
     return df, all_features
@@ -241,7 +241,7 @@ def write_validation_strategy(df):
         }
     }
     
-    with open(paths.HEAT_MODELS_DIR / "heat_validation_strategy_v1.json", "w") as f:
+    with open(paths.HEAT_MODELS_DIR / "heat_validation_strategy_v1.json", "w", encoding="utf-8") as f:
         json.dump(strategy, f, indent=2)
 
 
@@ -291,7 +291,7 @@ def benchmark_models(df, features):
             "generalization_gap_mae": gen_gap_mae
         }
         
-    with open(paths.HEAT_MODELS_DIR / "heat_model_benchmark_v1.json", "w") as f:
+    with open(paths.HEAT_MODELS_DIR / "heat_model_benchmark_v1.json", "w", encoding="utf-8") as f:
         json.dump(benchmark_results, f, indent=2)
         
     return benchmark_results
@@ -389,7 +389,7 @@ def tune_and_select_best_model(df, features, benchmark_results):
             f"while maintaining a low generalization gap and high macro F1 on risk classifications."
         )
     }
-    with open(paths.HEAT_MODELS_DIR / "heat_model_selection_reason_v1.json", "w") as f:
+    with open(paths.HEAT_MODELS_DIR / "heat_model_selection_reason_v1.json", "w", encoding="utf-8") as f:
         json.dump(reason, f, indent=2)
         
     # Fit the best model on the complete verified dataset
@@ -402,7 +402,7 @@ def tune_and_select_best_model(df, features, benchmark_results):
     logger.info(f"Saved best model artifact to {model_file_path}")
     
     # Save best metrics
-    with open(paths.HEAT_MODELS_DIR / "heat_best_model_v1_metrics.json", "w") as f:
+    with open(paths.HEAT_MODELS_DIR / "heat_best_model_v1_metrics.json", "w", encoding="utf-8") as f:
         json.dump(best_metrics, f, indent=2)
         
     return final_model, best_name, best_metrics
@@ -698,7 +698,7 @@ Grouped cross-validation (5-Fold) was utilized to prevent feature leakage due to
 > This heat-risk layer estimates relative urban heat exposure from satellite land-surface temperature and geospatial features. It is not an official public-health heat warning system.
 """
 
-    with open(paths.HEAT_MODELS_DIR / "heat_model_card_v1.md", "w") as f:
+    with open(paths.HEAT_MODELS_DIR / "heat_model_card_v1.md", "w", encoding="utf-8") as f:
         f.write(card_content)
     logger.info(f"Saved model card to {paths.HEAT_MODELS_DIR / 'heat_model_card_v1.md'}")
 

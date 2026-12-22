@@ -33,12 +33,12 @@ def test_dataset_rows():
 def test_no_demo_scenarios_for_training():
     """Verify that demo scenarios are NOT used for training."""
     # 1. Audit report check
-    with open(AUDIT_REPORT_PATH, "r") as f:
+    with open(AUDIT_REPORT_PATH, "r", encoding="utf-8") as f:
         audit = json.load(f)
     assert audit["demo_scenarios_used_for_training"] is False, "Audit report indicates demo scenarios were used"
     
     # 2. Validation report check
-    with open(VALIDATION_REPORT_PATH, "r") as f:
+    with open(VALIDATION_REPORT_PATH, "r", encoding="utf-8") as f:
         validation = json.load(f)
     assert validation["demo_scenarios_used_for_training"] is False, "Validation report indicates demo scenarios were used"
     
@@ -69,7 +69,7 @@ def test_ghsl_sources_present():
 
 def test_validation_report_status_and_ghsl_fallback():
     """Verify validation status and that fallback presence implies ok_with_warnings status."""
-    with open(VALIDATION_REPORT_PATH, "r") as f:
+    with open(VALIDATION_REPORT_PATH, "r", encoding="utf-8") as f:
         validation = json.load(f)
         
     status = validation["status"]
@@ -84,11 +84,11 @@ def test_validation_report_status_and_ghsl_fallback():
 def test_no_official_flood_labels_claimed():
     """Verify that official flood labels are not claimed as available."""
     # 1. Audit report check
-    with open(AUDIT_REPORT_PATH, "r") as f:
+    with open(AUDIT_REPORT_PATH, "r", encoding="utf-8") as f:
         audit = json.load(f)
     assert audit["official_flood_labels_available"] is False, "Audit report claims official flood labels are available"
     
     # 2. Validation report check
-    with open(VALIDATION_REPORT_PATH, "r") as f:
+    with open(VALIDATION_REPORT_PATH, "r", encoding="utf-8") as f:
         validation = json.load(f)
     assert validation["official_flood_labels_available"] is False, "Validation report claims official flood labels are available"

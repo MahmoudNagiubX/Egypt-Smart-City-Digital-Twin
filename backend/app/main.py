@@ -13,11 +13,12 @@ app = FastAPI(
     debug=settings.app_debug
 )
 
-# CORS middleware for development
+# The deployed app serves the frontend itself, so only local development
+# (or origins listed in CORS_ORIGINS) needs cross-origin access.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -64,8 +65,10 @@ def serve_spa(catchall: str):
         if catchall.startswith("api") or catchall in ["docs", "openapi.json", "health"]:
             raise HTTPException(status_code=404, detail="Not Found")
             
-        target_file = DIST_DIR / catchall
-        if target_file.exists() and target_file.is_file():
+        dist_root = DIST_DIR.resolve()
+        target_file = (dist_root / catchall).resolve()
+        # Never serve a file outside the frontend build, such as "../../backend/.env".
+        if target_file.is_relative_to(dist_root) and target_file.is_file():
             return FileResponse(str(target_file))
             
         index_file = DIST_DIR / "index.html"

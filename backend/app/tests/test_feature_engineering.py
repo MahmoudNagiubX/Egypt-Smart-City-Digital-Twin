@@ -77,7 +77,7 @@ def test_geojson_readable():
 
 def test_feature_validation_report():
     """Verify feature validation report contents and status."""
-    with open(REPORT_PATH, "r") as f:
+    with open(REPORT_PATH, "r", encoding="utf-8") as f:
         report = json.load(f)
         
     assert "status" in report

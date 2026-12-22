@@ -41,7 +41,7 @@ def test_feature_columns_config():
     feature_config_path = paths.HEAT_MODELS_DIR / "heat_feature_columns_v1.json"
     assert feature_config_path.exists()
     
-    with open(feature_config_path, "r") as f:
+    with open(feature_config_path, "r", encoding="utf-8") as f:
         config = json.load(f)
         
     assert "features" in config
@@ -62,7 +62,7 @@ def test_benchmarking_results():
     benchmark_path = paths.HEAT_MODELS_DIR / "heat_model_benchmark_v1.json"
     assert benchmark_path.exists()
     
-    with open(benchmark_path, "r") as f:
+    with open(benchmark_path, "r", encoding="utf-8") as f:
         results = json.load(f)
         
     # Should contain multiple model results
@@ -88,7 +88,7 @@ def test_best_model_artifacts():
     assert metrics_path.exists()
     assert reason_path.exists()
     
-    with open(metrics_path, "r") as f:
+    with open(metrics_path, "r", encoding="utf-8") as f:
         metrics = json.load(f)
         
     # Must include regression and classification metrics
@@ -152,7 +152,7 @@ def test_model_card_honesty_and_authenticity():
     card_path = paths.HEAT_MODELS_DIR / "heat_model_card_v1.md"
     assert card_path.exists()
     
-    with open(card_path, "r") as f:
+    with open(card_path, "r", encoding="utf-8") as f:
         content = f.read()
         
     disclaimer = "This heat-risk layer estimates relative urban heat exposure from satellite land-surface temperature and geospatial features. It is not an official public-health heat warning system."
