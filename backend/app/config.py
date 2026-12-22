@@ -3,7 +3,8 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     app_name: str = "Egypt Smart City Digital Twin"
     app_env: str = "development"
-    app_debug: bool = True
+    app_debug: bool = False
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     database_host: str = "localhost"
     database_port: int = 5432
@@ -20,6 +21,10 @@ class Settings(BaseSettings):
 
     use_postgis: bool = False
     demo_mode: bool = True
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
     class Config:
         env_file = "backend/.env"
