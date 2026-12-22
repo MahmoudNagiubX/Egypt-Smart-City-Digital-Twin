@@ -45,7 +45,7 @@ def test_scene_inventory_schema_valid():
     heat.audit_heat_data_availability()
     assert paths.HEAT_LANDSAT_INVENTORY_PATH.exists()
     
-    with open(paths.HEAT_LANDSAT_INVENTORY_PATH, "r") as f:
+    with open(paths.HEAT_LANDSAT_INVENTORY_PATH, "r", encoding="utf-8") as f:
         inventory = json.load(f)
         
     required_keys = [
@@ -121,7 +121,7 @@ def test_quality_report():
         
     assert paths.HEAT_DATA_QUALITY_REPORT_PATH.exists()
     
-    with open(paths.HEAT_DATA_QUALITY_REPORT_PATH, "r") as f:
+    with open(paths.HEAT_DATA_QUALITY_REPORT_PATH, "r", encoding="utf-8") as f:
         report = json.load(f)
         
     assert "row_count" in report
@@ -136,7 +136,7 @@ def test_methodology_note_honesty():
         
     assert paths.HEAT_METHODOLOGY_NOTE_PATH.exists()
     
-    with open(paths.HEAT_METHODOLOGY_NOTE_PATH, "r") as f:
+    with open(paths.HEAT_METHODOLOGY_NOTE_PATH, "r", encoding="utf-8") as f:
         content = f.read()
         
     honesty_statement = "This heat-risk layer estimates relative urban heat exposure from satellite land-surface temperature and geospatial features. It is not an official public-health heat warning system."
@@ -153,7 +153,7 @@ def test_authenticity_report_exists():
         
     assert paths.HEAT_DATA_AUTHENTICITY_REPORT_PATH.exists()
     
-    with open(paths.HEAT_DATA_AUTHENTICITY_REPORT_PATH, "r") as f:
+    with open(paths.HEAT_DATA_AUTHENTICITY_REPORT_PATH, "r", encoding="utf-8") as f:
         report = json.load(f)
         
     assert "scene_id_validity" in report
@@ -170,7 +170,7 @@ def test_training_readiness_report_exists():
         
     assert paths.HEAT_TRAINING_READINESS_REPORT_PATH.exists()
     
-    with open(paths.HEAT_TRAINING_READINESS_REPORT_PATH, "r") as f:
+    with open(paths.HEAT_TRAINING_READINESS_REPORT_PATH, "r", encoding="utf-8") as f:
         report = json.load(f)
         
     assert "ready_for_training" in report

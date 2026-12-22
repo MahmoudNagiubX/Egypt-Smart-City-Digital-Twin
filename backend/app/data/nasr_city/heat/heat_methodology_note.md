@@ -18,7 +18,7 @@ This module integrates satellite-based thermal observations from Landsat 8/9 wit
 * **Interaction terms**: LST x Built-up, LST x Low Vegetation, Heat Anomaly x Population, NDBI x Low NDVI.
 
 ## Known Limitations
-* Satellite LST measures skin temperature, which is often 10-15°C higher than ambient air temperature during peak summer hours.
+* Satellite LST measures skin temperature, which is often 10-15Â°C higher than ambient air temperature during peak summer hours.
 * Cloud masking blocks observations on overcast days, limiting historical records to clear days.
 * Fallback estimates are generated via a physics-based spatial simulation utilizing pre-extracted local spatial statistics when satellite connection is offline.
 

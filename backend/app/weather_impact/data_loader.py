@@ -26,7 +26,7 @@ def save_json(data, path):
     """Save a dict or list as JSON."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
 
@@ -35,7 +35,7 @@ def load_json(path):
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"JSON file not found: {path}")
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 

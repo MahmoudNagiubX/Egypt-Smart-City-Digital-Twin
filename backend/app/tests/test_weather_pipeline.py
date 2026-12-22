@@ -45,7 +45,7 @@ def test_processed_weather_read_and_columns():
 
 def test_scenarios():
     """Verify weather scenarios format, counts, and contents."""
-    with open(SCENARIOS_PATH, "r") as f:
+    with open(SCENARIOS_PATH, "r", encoding="utf-8") as f:
         scenarios = json.load(f)
         
     assert isinstance(scenarios, list), "Scenarios must be a JSON array"
@@ -73,7 +73,7 @@ def test_scenarios():
 
 def test_validation_report():
     """Verify validation report exists and contains correct format/status."""
-    with open(REPORT_PATH, "r") as f:
+    with open(REPORT_PATH, "r", encoding="utf-8") as f:
         report = json.load(f)
         
     assert "status" in report

@@ -192,7 +192,7 @@ def audit_heat_data_availability(start_date="2021-05-01", end_date="2025-10-31",
         ]
 
     # Save to file
-    with open(paths.HEAT_LANDSAT_INVENTORY_PATH, "w") as f:
+    with open(paths.HEAT_LANDSAT_INVENTORY_PATH, "w", encoding="utf-8") as f:
         json.dump(inventory, f, indent=2)
     logger.info(f"Saved Landsat scene inventory to {paths.HEAT_LANDSAT_INVENTORY_PATH}")
     
@@ -211,7 +211,7 @@ def extract_landsat_observations(inventory=None, limit_scenes=12):
     
     if inventory is None:
         if paths.HEAT_LANDSAT_INVENTORY_PATH.exists():
-            with open(paths.HEAT_LANDSAT_INVENTORY_PATH, "r") as f:
+            with open(paths.HEAT_LANDSAT_INVENTORY_PATH, "r", encoding="utf-8") as f:
                 inventory = json.load(f)
         else:
             inventory = audit_heat_data_availability()
@@ -618,7 +618,7 @@ def generate_heat_data_reports():
     if "missing_pixel_ratio" in df.columns and df["missing_pixel_ratio"].max() > 0.1:
         quality_report["warnings"].append("Some zones have high missing pixel ratios in specific scenes due to cloud masking.")
         
-    with open(paths.HEAT_DATA_QUALITY_REPORT_PATH, "w") as f:
+    with open(paths.HEAT_DATA_QUALITY_REPORT_PATH, "w", encoding="utf-8") as f:
         json.dump(quality_report, f, indent=2)
     logger.info(f"Saved quality report to {paths.HEAT_DATA_QUALITY_REPORT_PATH}")
     
@@ -646,7 +646,7 @@ def generate_heat_data_reports():
         }
     }
     
-    with open(paths.HEAT_FEATURE_ENGINEERING_REPORT_PATH, "w") as f:
+    with open(paths.HEAT_FEATURE_ENGINEERING_REPORT_PATH, "w", encoding="utf-8") as f:
         json.dump(feature_report, f, indent=2)
     logger.info(f"Saved feature engineering report to {paths.HEAT_FEATURE_ENGINEERING_REPORT_PATH}")
     
@@ -682,7 +682,7 @@ This module integrates satellite-based thermal observations from Landsat 8/9 wit
 > Rows generated through fallback physics simulation are marked and are not treated as real Landsat observations.
 """
     
-    with open(paths.HEAT_METHODOLOGY_NOTE_PATH, "w") as f:
+    with open(paths.HEAT_METHODOLOGY_NOTE_PATH, "w", encoding="utf-8") as f:
         f.write(methodology)
     logger.info(f"Saved methodology note to {paths.HEAT_METHODOLOGY_NOTE_PATH}")
 
@@ -759,7 +759,7 @@ def generate_authenticity_and_readiness_reports():
     }
     
     # Save authenticity report
-    with open(paths.HEAT_DATA_AUTHENTICITY_REPORT_PATH, "w") as f:
+    with open(paths.HEAT_DATA_AUTHENTICITY_REPORT_PATH, "w", encoding="utf-8") as f:
         json.dump(authenticity_report, f, indent=2)
     logger.info(f"Saved authenticity report to {paths.HEAT_DATA_AUTHENTICITY_REPORT_PATH}")
     
@@ -803,7 +803,7 @@ def generate_authenticity_and_readiness_reports():
     }
     
     # Save readiness report
-    with open(paths.HEAT_TRAINING_READINESS_REPORT_PATH, "w") as f:
+    with open(paths.HEAT_TRAINING_READINESS_REPORT_PATH, "w", encoding="utf-8") as f:
         json.dump(readiness_report, f, indent=2)
     logger.info(f"Saved training readiness report to {paths.HEAT_TRAINING_READINESS_REPORT_PATH}")
 

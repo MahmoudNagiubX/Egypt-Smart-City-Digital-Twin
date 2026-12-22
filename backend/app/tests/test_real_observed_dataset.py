@@ -69,7 +69,7 @@ def test_validation_report():
     """Verify that the validation report exists and has correct status."""
     assert VALIDATION_REPORT_PATH.exists(), f"Validation report not found at: {VALIDATION_REPORT_PATH}"
     
-    with open(VALIDATION_REPORT_PATH, "r") as f:
+    with open(VALIDATION_REPORT_PATH, "r", encoding="utf-8") as f:
         report = json.load(f)
         
     assert "status" in report
