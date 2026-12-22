@@ -1,444 +1,125 @@
 <div align="center">
 
-# 🌦️ Geo Weather
+<img src="docs/images/banner.webp" alt="Geo Weather: rain and heat risk across Nasr City on one live map" width="100%" />
 
-### Nasr City Weather Impact & Urban Heat Risk Dashboard
+# Geo Weather
 
-**A live smart city dashboard for weather impact, emergency mobility, and urban heat intelligence in Nasr City, Cairo.**
+**A map dashboard that shows how rain and heat could affect Nasr City, Cairo, and suggests safer emergency routes.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face-blue?style=for-the-badge&logo=huggingface)](https://mahmoudnagiubx-geoweather.hf.space/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![MapLibre](https://img.shields.io/badge/Maps-MapLibre-396CB2?style=for-the-badge)](https://maplibre.org/)
-[![Machine Learning](https://img.shields.io/badge/ML-Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![CI](https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/actions/workflows/ci.yml)
+
+<img src="https://img.shields.io/badge/React-0E74B8?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+<img src="https://img.shields.io/badge/MapLibre-0E74B8?style=for-the-badge&logo=maplibre&logoColor=white" alt="MapLibre" />
+<img src="https://img.shields.io/badge/FastAPI-0E74B8?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/GeoPandas-0E74B8?style=for-the-badge&logo=geopandas&logoColor=white" alt="GeoPandas" />
+<img src="https://img.shields.io/badge/scikit--learn-0E74B8?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+
+[Screenshots](#screenshots) · [Features](#features) · [Models](#models-and-results) · [Architecture](#architecture) · [Run it](#run-it-locally) · [Limitations](#limitations)
 
 </div>
 
----
+> **Decision-support prototype.** It estimates relative risk for study and planning. It is not an official weather warning or an emergency dispatch system.
 
-### Landing Page
+## Overview
 
-![Geo Weather Landing Page](docs/images/geoweather-landing-page.png)
+A weather app tells you the temperature. Geo Weather divides Nasr City into 411 map zones and asks which ones are more exposed when it rains or gets hot, why, and which route avoids the worst of it. It combines open maps, live forecasts and satellite temperature data.
 
----
+## Screenshots
 
-## 🚀 Live Application
-
-Try the deployed application here:
-
-👉 **[Geo Weather Live Demo](https://mahmoudnagiubx-geoweather.hf.space/)**
-
----
-
-## 📌 Project Overview
-
-**Geo Weather** is a full-stack geospatial AI project that demonstrates how smart-city systems can transform open urban data into practical decision-support intelligence.
-
-The system focuses on **Nasr City, Cairo** and answers questions such as:
-
-- Which zones may become riskier after rainfall?
-- Which urban areas show stronger heat exposure?
-- How can weather affect emergency mobility and route safety?
-- Why does the model consider a zone or route risky?
-- How can live data, geospatial analysis, routing, and explainable AI work together in one dashboard?
-
-The project was built as a polished DP / capstone-style smart-city module and is designed to be understandable for evaluators, recruiters, and engineering reviewers.
-
----
-
-## 🖼️ Screenshots
-
-### Rain Risk & Live Weather Dashboard
-
-![Geo Weather Rain Dashboard](docs/images/geoweather-rain-dashboard.png)
-
-### Urban Heat Risk Mode
-
-![Geo Weather Heat Dashboard](docs/images/geoweather-heat-dashboard.png)
-
----
-
-## ✨ Key Features
-
-### 1. Live Smart-City Weather Dashboard
-
-Geo Weather presents a clean operational dashboard with:
-
-- current weather conditions
-- rainfall probability
-- wind speed and humidity
-- precipitation status
-- 7-day forecast
-- air quality information
-- map-based risk visualization
-- compact operational cards for quick understanding
-
-### 2. Rain Risk Intelligence
-
-The rain-risk module estimates relative weather-impact risk using engineered geospatial and weather features. It visualizes risk zones directly on the map so users can understand the city situation spatially instead of reading raw numbers.
-
-### 3. Weather-Aware Routing
-
-The project supports route intelligence designed around emergency mobility. The goal is not only to show a route, but to compare route choices under weather-impact conditions and help users understand safer movement options.
-
-### 4. Urban Heat Risk Module
-
-Geo Weather includes an urban heat risk mode that highlights areas with stronger heat impact using satellite-derived land-surface temperature patterns and engineered urban features.
-
-Heat mode includes:
-
-- hottest zone summary
-- maximum anomaly
-- analyzed zone count
-- heat exposure profile
-- heat model insight
-- heat safety guidance
-
-### 5. Explainable AI Panels
-
-A core strength of the project is **explainability**. Users can inspect model-driven insights instead of only seeing a final score.
-
-The dashboard includes explanation areas for:
-
-- selected zones
-- route tradeoffs
-- model insight
-- important risk drivers
-- heat and weather-impact factors
-
-### 6. Smart Search and Map Navigation
-
-The project includes map search behavior to help users move quickly to streets, places, or important city features without manually panning and zooming across the map.
-
-### 7. Live Deployment
-
-The application is deployed publicly using Hugging Face Spaces and can be opened by reviewers from a browser without local setup.
-
----
-
-## 🧠 What Makes This Project Strong
-
-This is not just a weather dashboard. It combines multiple engineering layers into one working system:
-
-| Layer | What It Does |
+| Heat risk | Rain risk |
 |---|---|
-| Geospatial pipeline | Builds Nasr City boundaries, roads, zones, and map-ready layers |
-| Weather pipeline | Uses weather data to support live and scenario-based risk estimation |
-| Machine learning | Trains and exports risk models and model artifacts |
-| Urban heat analysis | Uses satellite-derived heat indicators and geospatial features |
-| Routing engine | Compares routes using weather-aware road risk logic |
-| Explainability | Shows why zones or routes are considered risky |
-| API layer | Exposes results through FastAPI endpoints |
-| Frontend dashboard | Provides a polished React + MapLibre interactive interface |
-| Deployment | Runs as a live application on Hugging Face Spaces |
+| ![Heat map of Nasr City with the map controls open](docs/images/geoweather-heat-dashboard.webp) | ![Rain risk layer with the seven day forecast and air quality](docs/images/geoweather-rain-dashboard.webp) |
 
-For recruiters, this project demonstrates:
+<p align="center"><img src="docs/images/geoweather-landing-page.webp" alt="Geo Weather landing page" width="70%" /></p>
 
-- full-stack engineering
-- machine learning engineering
-- geospatial data processing
-- API design
-- frontend product thinking
-- deployment and debugging
-- explainable AI awareness
-- real-world smart-city problem solving
+## Features
 
----
+- **Live conditions.** Current weather, a seven day forecast and air quality from Open-Meteo, with a saved copy for when the service is unavailable.
+- **Rain risk.** A score for every zone, built from rainfall, terrain, roads and built-up area.
+- **Heat risk.** How much hotter or cooler each zone's surface is than the rest of the area, learned from Landsat images.
+- **Safer routes.** Compares a normal emergency route with one that avoids higher-risk roads.
+- **Explanations.** Click a zone or a route to see what drives its score.
+- **Search.** Find streets, places and zones on the map.
 
-## 🏗️ System Architecture
+## Models and results
 
-```text
-Open Data Sources
-    ↓
-Geospatial Processing Pipeline
-    ↓
-Weather + Heat + Road Feature Engineering
-    ↓
-Risk Models and Route Calculations
-    ↓
-FastAPI Backend
-    ↓
-React + TypeScript + MapLibre Dashboard
-    ↓
-Live Hugging Face Deployment
+| Model | Learns from | Tested on | Result |
+|---|---|---|---|
+| Heat: HistGradientBoosting | 4,932 zone readings from Landsat 8 and 9 | Satellite scenes it hadn't seen | Mean error 0.46 °C, R² 0.91 |
+| | | Zones it hadn't seen | Mean error 0.71 °C, R² 0.80 |
+| Rain: Ridge regression | 12,480 rows scored by the project's own formula | Events and zones it hadn't seen | Error near zero |
+
+**The rain result needs care.** There are no public street-level flood records for Nasr City, so the rain model learns a score the project calculates itself. Its tiny error means it copies that formula well, not that it predicts real floods.
+
+Full details are in the [heat model card](backend/app/data/nasr_city/heat/models/heat_model_card_v1.md) and the [rain model card](backend/app/data/nasr_city/models/weather_impact_best_model_v2_card.md).
+
+## Architecture
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#e2f1fb','primaryTextColor':'#1b1f24','primaryBorderColor':'#0e74b8','lineColor':'#0e74b8','edgeLabelBackground':'#ffffff'}}}%%
+flowchart LR
+    A[OpenStreetMap roads<br/>and places] --> P[Geospatial pipeline]
+    B[Landsat, GHSL,<br/>WorldCover, SRTM] --> P
+    P --> M[Risk models<br/>and road weights]
+    W[Open-Meteo<br/>live forecast] --> F[FastAPI]
+    M --> F
+    F --> R[React and MapLibre<br/>dashboard]
 ```
 
----
-
-## 🗺️ Data Sources
-
-Geo Weather is designed around open and accessible data sources, including:
-
-- **OpenStreetMap / OSMnx** — road network, map context, and urban features
-- **Open-Meteo** — live and forecast weather data
-- **Landsat** — satellite-derived land-surface temperature indicators for heat analysis
-- **GHSL Built-Up Surface** — built environment density indicators
-- **ESA WorldCover** — land-cover and vegetation-related features
-- **SRTM elevation data** — elevation and slope context where applicable
-- **MapLibre / OpenStreetMap tiles** — browser-based map rendering
-
----
-
-## 🤖 Machine Learning & Analytics
-
-The project uses a hybrid approach:
-
-1. **Rule-based geospatial scoring** for interpretable early-stage risk estimation.
-2. **Machine learning models** for stronger tabular risk prediction and model artifacts.
-3. **Explainability outputs** for human-readable model reasoning.
-
-Implemented model and analytics work includes:
-
-- weather-impact risk modeling
-- urban heat anomaly modeling
-- feature engineering reports
-- model benchmark reports
-- exported model artifacts
-- route comparison outputs
-- zone-level explanation factors
-
----
-
-## 🧪 Verified Quality Checks
-
-The project has been developed with automated verification and repeated build checks.
-
-Latest reported verification included:
-
-- **Backend tests:** `146 / 146` passing
-- **Frontend tests:** `43 / 43` passing
-- **Frontend production build:** passing
-- **Live backend health endpoint:** working
-- **Live heat health endpoint:** working
-- **Hugging Face deployment:** running
-
----
-
-## 🛠️ Tech Stack
-
-### Backend
-
-- Python
-- FastAPI
-- Pydantic
-- GeoPandas
-- Shapely
-- OSMnx
-- NetworkX
-- scikit-learn
-- Uvicorn
-
-### Frontend
-
-- React
-- TypeScript
-- Vite
-- MapLibre GL JS
-- Tailwind CSS
-- Framer Motion / motion UI patterns
-
-### Data / ML / Geospatial
-
-- OpenStreetMap
-- Open-Meteo
-- Landsat-derived heat features
-- GHSL built-up features
-- ESA WorldCover
-- GeoJSON spatial layers
-- Joblib model artifacts
-
-### Deployment
-
-- Hugging Face Spaces
-- Docker
-- Git LFS for large geospatial/model files
-
----
-
-## 📁 Repository Structure
-
 ```text
-.
-├── backend/
-│   └── app/
-│       ├── main.py
-│       ├── config.py
-│       ├── tests/
-│       └── weather_impact/
-│           ├── router.py
-│           ├── service.py
-│           ├── weather.py
-│           ├── routing.py
-│           ├── heat.py
-│           ├── heat_model.py
-│           ├── heat_service.py
-│           ├── explain.py
-│           ├── schemas.py
-│           └── paths.py
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.tsx
-│   │   ├── components/
-│   │   ├── api/
-│   │   └── styles/
-│   └── package.json
-│
-├── docs/
-│   ├── images/
-│   └── nasr_city_weather_impact/
-│
-├── deliverables/
-│   ├── presentation/
-│   ├── source_code_zip/
-│   ├── team_excel/
-│   └── video_demo/
-│
-├── Dockerfile
-├── docker-compose.yml
-└── README.md
+backend/app/weather_impact/   API, routing, risk models and explanations
+backend/app/data/nasr_city/   Processed map layers, trained models and reports
+backend/app/tests/            Backend tests
+frontend/                     React dashboard and tests
+docs/                         Method, data sources, API guide and demo script
 ```
 
----
+## Run it locally
 
-## ⚙️ Run Locally
-
-### 1. Clone the repository
+You need Python 3.11 and Node.js 24. The processed data and trained models are included.
 
 ```bash
 git clone https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin.git
 cd Egypt-Smart-City-Digital-Twin
-```
-
-### 2. Backend setup
-
-#### Windows PowerShell
-
-```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r backend\requirements.txt
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+cd frontend && npm ci && npm run build && cd ..
+python -m uvicorn backend.app.main:app --port 8000
 ```
 
-Run the backend:
+Open <http://127.0.0.1:8000/> for the dashboard, or <http://127.0.0.1:8000/docs> for the API. The map background and live weather need an internet connection.
 
-```powershell
-python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
-```
+To work on the frontend with live reload, keep the backend running and start Vite in a second terminal:
 
-Open:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### 3. Frontend setup
-
-Open a second terminal:
-
-```powershell
+```bash
 cd frontend
-npm install
-Set-Content -Path ".env.local" -Value "VITE_API_BASE_URL=http://127.0.0.1:8000/api/weather-impact"
+echo "VITE_API_BASE_URL=http://127.0.0.1:8000/api/weather-impact" > .env.local
 npm run dev
 ```
 
-Open the local frontend URL shown by Vite, usually:
+If the frontend runs on another address, add that address to `CORS_ORIGINS`.
 
-```text
-http://127.0.0.1:5173/
-```
-
----
-
-## ✅ Test Commands
-
-### Backend
+### Run the tests
 
 ```bash
-pytest backend/app/tests
+python -m pytest backend/app/tests
+cd frontend && npm test
 ```
 
-### Frontend
+The backend tests rewrite a few saved output files, so run `git status` before you commit.
 
-```bash
-cd frontend
-npm test
-npm run build
-```
+## Limitations
 
----
+- Rain scores are relative estimates. They haven't been checked against real flood reports.
+- Heat scores describe ground surface temperature, not the air temperature people feel. Some of the model's weather inputs are simulated.
+- It covers Nasr City only.
+- There is no public demo at the moment.
 
-## 🔌 Example API Endpoints
+## Data sources
 
-```http
-GET /api/weather-impact/health
-GET /api/weather-impact/search
-GET /api/weather-impact/heat/health
-GET /api/weather-impact/heat/layer/latest
-GET /api/weather-impact/heat/summary
-GET /api/weather-impact/heat/explain/zone/{zone_code}
-GET /api/weather-impact/heat/model/summary
-```
+Roads and places come from [OpenStreetMap](https://www.openstreetmap.org/copyright), forecasts from [Open-Meteo](https://open-meteo.com/), surface temperature from Landsat 8 and 9, built-up area from GHSL, land cover from ESA WorldCover, population from WorldPop, and elevation from SRTM.
 
-Live examples:
+## Author
 
-- [Backend health](https://mahmoudnagiubx-geoweather.hf.space/api/weather-impact/health)
-- [Heat health](https://mahmoudnagiubx-geoweather.hf.space/api/weather-impact/heat/health)
-
----
-
-## 🎯 Review Path
-
-If you are reviewing this project quickly, start here:
-
-1. Open the **Live Demo**.
-2. View the landing page and dashboard layout.
-3. Switch between **Rain Risk** and **Heat Risk** modes.
-4. Open the map controls and inspect layers.
-5. Click a zone and view explainability.
-6. Check the FastAPI health endpoints.
-7. Review the backend `weather_impact` package.
-8. Review the React dashboard components.
-
-This gives a clear view of the product, engineering depth, and ML/geospatial work.
-
----
-
-## 🧩 Why This Matters
-
-Cities are affected by weather in ways that are spatial, operational, and time-sensitive. A normal weather app tells you the temperature. Geo Weather goes further by connecting weather to:
-
-- risky areas
-- road movement
-- emergency mobility
-- urban heat exposure
-- explainable model reasoning
-- geospatial decision support
-
-This makes the project relevant for:
-
-- smart city teams
-- emergency response planning
-- urban analytics
-- logistics and mobility systems
-- geospatial AI research
-- climate resilience tools
-
----
-
-## 👤 Author
-
-**Mahmoud Nagib**  
-Software Engineering Student · AI / ML & Full-Stack Engineering  
-
-- GitHub: [@MahmoudNagiubX](https://github.com/MahmoudNagiubX)
-- Live Project: [Geo Weather](https://mahmoudnagiubx-geoweather.hf.space/)
-
----
-
-## ⭐ Closing Note
-
-Geo Weather demonstrates how AI, geospatial data, and full-stack engineering can be combined into a practical smart-city decision-support product.
-
-It is a prototype, but it is built with a production-style mindset: APIs, maps, tests, deployment, model artifacts, documentation, and a clear real-world use case.
+[Mahmoud Nagiub](https://github.com/MahmoudNagiubX), Software Engineering student at the Egyptian Chinese University.
