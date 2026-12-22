@@ -1,45 +1,57 @@
-<div align="center">
+<a id="top"></a>
 
-<img src="docs/images/banner.webp" alt="Geo Weather: rain and heat risk across Nasr City on one live map" width="100%" />
+<p align="center">
+  <img src="docs/images/banner.webp" alt="Geo Weather: rain and heat risk across Nasr City on one live map" width="100%" />
+</p>
 
-**A map dashboard that shows how rain and heat could affect Nasr City, Cairo, and suggests safer emergency routes.**
+<p align="center">
+  <a href="https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/ci.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white" alt="Test status" /></a>
+  <img src="https://img.shields.io/badge/status-prototype-0E74B8?style=flat-square" alt="status: prototype" />
+  <img src="https://img.shields.io/badge/area-Nasr%20City%2C%20Cairo-0E74B8?style=flat-square" alt="area: Nasr City, Cairo" />
+</p>
 
-[![CI](https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/actions/workflows/ci.yml)
+<p align="center">
+  <a href="#overview"><b>Overview</b></a> &nbsp;•&nbsp; <a href="#features"><b>Features</b></a> &nbsp;•&nbsp; <a href="#screenshots"><b>Screenshots</b></a> &nbsp;•&nbsp; <a href="#model-results"><b>Results</b></a> &nbsp;•&nbsp; <a href="#getting-started"><b>Getting started</b></a> &nbsp;•&nbsp; <a href="#limitations"><b>Limitations</b></a>
+</p>
 
-<img src="https://img.shields.io/badge/React-0E74B8?style=for-the-badge&logo=react&logoColor=white" alt="React" />
-<img src="https://img.shields.io/badge/MapLibre-0E74B8?style=for-the-badge&logo=maplibre&logoColor=white" alt="MapLibre" />
-<img src="https://img.shields.io/badge/FastAPI-0E74B8?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-<img src="https://img.shields.io/badge/GeoPandas-0E74B8?style=for-the-badge&logo=geopandas&logoColor=white" alt="GeoPandas" />
-<img src="https://img.shields.io/badge/scikit--learn-0E74B8?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
-
-[Screenshots](#screenshots) · [Features](#features) · [Models](#models-and-results) · [Architecture](#architecture) · [Run it](#run-it-locally) · [Limitations](#limitations)
-
-</div>
-
-> **Decision-support prototype.** It estimates relative risk for study and planning. It is not an official weather warning or an emergency dispatch system.
+<p align="center">
+  <img src="docs/images/geoweather-heat-dashboard.webp" alt="Heat map of Nasr City with the map controls open" width="100%" />
+</p>
 
 ## Overview
 
 A weather app tells you the temperature. Geo Weather divides Nasr City into 411 map zones and asks which ones are more exposed when it rains or gets hot, why, and which route avoids the worst of it. It combines open maps, live forecasts and satellite temperature data.
 
-## Screenshots
-
-| Heat risk | Rain risk |
-|---|---|
-| ![Heat map of Nasr City with the map controls open](docs/images/geoweather-heat-dashboard.webp) | ![Rain risk layer with the seven day forecast and air quality](docs/images/geoweather-rain-dashboard.webp) |
-
-<p align="center"><img src="docs/images/geoweather-landing-page.webp" alt="Geo Weather landing page" width="70%" /></p>
+> [!IMPORTANT]
+> This prototype estimates relative risk for study and planning. It is not an official weather warning or an emergency dispatch system.
 
 ## Features
 
-- **Live conditions.** Current weather, a seven day forecast and air quality from Open-Meteo, with a saved copy for when the service is unavailable.
-- **Rain risk.** A score for every zone, built from rainfall, terrain, roads and built-up area.
-- **Heat risk.** How much hotter or cooler each zone's surface is than the rest of the area, learned from Landsat images.
-- **Safer routes.** Compares a normal emergency route with one that avoids higher-risk roads.
-- **Explanations.** Click a zone or a route to see what drives its score.
-- **Search.** Find streets, places and zones on the map.
+| Feature | What it does |
+| :--- | :--- |
+| **Live conditions** | Current weather, a seven day forecast and air quality from Open-Meteo, with a saved copy for when the service is unavailable |
+| **Rain risk** | A score for every zone, built from rainfall, terrain, roads and built-up area |
+| **Heat risk** | How much hotter or cooler each zone's surface is than the rest of the area, learned from Landsat images |
+| **Safer routes** | Compares a normal emergency route with one that avoids higher-risk roads |
+| **Explanations** | Click a zone or a route to see what drives its score |
+| **Search** | Find streets, places and zones on the map |
 
-## Models and results
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/geoweather-rain-dashboard.webp" alt="Rain risk layer with the seven day forecast and air quality" width="100%" /><br />
+      <sub><b>Rain risk</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/geoweather-landing-page.webp" alt="Geo Weather landing page" width="100%" /><br />
+      <sub><b>Landing page</b></sub>
+    </td>
+  </tr>
+</table>
+
+## Model results
 
 | Model | Learns from | Tested on | Result |
 |---|---|---|---|
@@ -51,7 +63,7 @@ A weather app tells you the temperature. Geo Weather divides Nasr City into 411 
 
 Full details are in the [heat model card](backend/app/data/nasr_city/heat/models/heat_model_card_v1.md) and the [rain model card](backend/app/data/nasr_city/models/weather_impact_best_model_v2_card.md).
 
-## Architecture
+## How it works
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#e2f1fb','primaryTextColor':'#1b1f24','primaryBorderColor':'#0e74b8','lineColor':'#0e74b8','edgeLabelBackground':'#ffffff'}}}%%
@@ -64,17 +76,38 @@ flowchart LR
     F --> R[React and MapLibre<br/>dashboard]
 ```
 
-```text
-backend/app/weather_impact/   API, routing, risk models and explanations
-backend/app/data/nasr_city/   Processed map layers, trained models and reports
-backend/app/tests/            Backend tests
-frontend/                     React dashboard and tests
-docs/                         Method, data sources, API guide and demo script
-```
+| Folder | Contents |
+| :--- | :--- |
+| `backend/app/weather_impact/` | API, routing, risk models and explanations |
+| `backend/app/data/nasr_city/` | Processed map layers, trained models and reports |
+| `backend/app/tests/` | Backend tests |
+| `frontend/` | React dashboard and tests |
+| `docs/` | Method, data sources, API guide and demo script |
 
-## Run it locally
+## Built with
 
-You need Python 3.11 and Node.js 24. The processed data and trained models are included.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-0E74B8?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/MapLibre-0E74B8?style=for-the-badge&logo=maplibre&logoColor=white" alt="MapLibre" />
+  <img src="https://img.shields.io/badge/Python-0E74B8?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-0E74B8?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/GeoPandas-0E74B8?style=for-the-badge&logo=geopandas&logoColor=white" alt="GeoPandas" />
+  <img src="https://img.shields.io/badge/scikit--learn-0E74B8?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Vite-0E74B8?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+</p>
+
+## Getting started
+
+### Requirements
+
+| Tool | Version |
+| :--- | :--- |
+| Python | 3.11 |
+| Node.js | 24 |
+
+The processed data and trained models are included.
+
+### Installation
 
 ```bash
 git clone https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin.git
@@ -88,7 +121,9 @@ python -m uvicorn backend.app.main:app --port 8000
 
 Open <http://127.0.0.1:8000/> for the dashboard, or <http://127.0.0.1:8000/docs> for the API. The map background and live weather need an internet connection.
 
-To work on the frontend with live reload, keep the backend running and start Vite in a second terminal:
+### Work on the frontend
+
+Keep the backend running and start Vite in a second terminal for live reload:
 
 ```bash
 cd frontend
@@ -116,8 +151,20 @@ The backend tests rewrite a few saved output files, so run `git status` before y
 
 ## Data sources
 
-Roads and places come from [OpenStreetMap](https://www.openstreetmap.org/copyright), forecasts from [Open-Meteo](https://open-meteo.com/), surface temperature from Landsat 8 and 9, built-up area from GHSL, land cover from ESA WorldCover, population from WorldPop, and elevation from SRTM.
+| Data | Source |
+| :--- | :--- |
+| Roads and places | [OpenStreetMap](https://www.openstreetmap.org/copyright) |
+| Forecasts and air quality | [Open-Meteo](https://open-meteo.com/) |
+| Surface temperature | Landsat 8 and 9 |
+| Built-up area | GHSL |
+| Land cover | ESA WorldCover |
+| Population | WorldPop |
+| Elevation | SRTM |
 
-## Author
+---
 
-[Mahmoud Nagiub](https://github.com/MahmoudNagiubX), Software Engineering student at the Egyptian Chinese University.
+<p align="center">
+  Built by <a href="https://github.com/MahmoudNagiubX"><b>Mahmoud Nagiub</b></a>, Software Engineering student at the Egyptian Chinese University
+  <br />
+  <a href="https://github.com/MahmoudNagiubX">GitHub</a> &nbsp;•&nbsp; <a href="https://www.linkedin.com/in/mahmoudnagiubb/">LinkedIn</a> &nbsp;•&nbsp; <a href="#top">Back to top</a>
+</p>
