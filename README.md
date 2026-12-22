@@ -2,8 +2,6 @@
 
 <img src="docs/images/banner.webp" alt="Geo Weather: rain and heat risk across Nasr City on one live map" width="100%" />
 
-# Geo Weather
-
 **A map dashboard that shows how rain and heat could affect Nasr City, Cairo, and suggests safer emergency routes.**
 
 [![CI](https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Egypt-Smart-City-Digital-Twin/actions/workflows/ci.yml)
