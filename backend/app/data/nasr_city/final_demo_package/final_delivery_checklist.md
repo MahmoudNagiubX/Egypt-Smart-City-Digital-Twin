@@ -13,9 +13,9 @@ Use this checklist to ensure all assets, codes, and configuration parameters are
 ---
 
 ## 2. Interactive Presentation Assets
-* [ ] **Screenshots Captured:** Follow the guidelines in [screenshot_checklist.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/backend/app/data/nasr_city/final_demo_package/screenshot_checklist.md) to capture all 14 visual elements.
-* [ ] **Demo Recording:** Record a step-by-step video walk-through following the [demo_flow.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/backend/app/data/nasr_city/final_demo_package/demo_flow.md) script.
-* [ ] **Speaking Script Review:** Review the [presentation_script.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/backend/app/data/nasr_city/final_demo_package/presentation_script.md) script to ensure timing and tone alignments.
+* [ ] **Screenshots Captured:** Follow the guidelines in [screenshot_checklist.md](screenshot_checklist.md) to capture all 14 visual elements.
+* [ ] **Demo Recording:** Record a step-by-step video walk-through following the [demo_flow.md](demo_flow.md) script.
+* [ ] **Speaking Script Review:** Review the [presentation_script.md](presentation_script.md) script to ensure timing and tone alignments.
 
 ---
 

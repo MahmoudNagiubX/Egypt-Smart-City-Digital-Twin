@@ -67,7 +67,7 @@ Verify deployment integrity by querying the following endpoints:
 ---
 
 ## 4. Staging the Live Link
-Once verified, copy the active URL and paste it into [LIVE_APPLICATION_URL.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/deliverables/LIVE_APPLICATION_URL.md), replacing the default placeholders.
+Once verified, copy the active URL and paste it into [LIVE_APPLICATION_URL.md](../LIVE_APPLICATION_URL.md), replacing the default placeholders.
 
 ---
 

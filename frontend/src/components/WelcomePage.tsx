@@ -292,11 +292,11 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onOpenDashboard }) => 
                 style={{ background: 'rgba(255,255,255,0.85)' }}
               >
                 <div className="flex flex-col">
-                  <span className="text-[7.5px] text-text-muted font-bold uppercase tracking-wider">Live Route Recommendation</span>
+                  <span className="text-[7.5px] text-text-muted font-bold uppercase tracking-wider">Example route</span>
                   <span className="text-[10px] font-bold text-text-charcoal mt-0.5">Use Emergency Route (Route B)</span>
                 </div>
                 <div className="flex items-center gap-1 bg-[#83fba5]/40 text-[#006d36] text-[8.5px] font-bold px-2 py-0.5 rounded-full border border-[#83fba5]/60">
-                  <span>92% Safer</span>
+                  <span>Lower risk</span>
                 </div>
               </div>
             </div>
