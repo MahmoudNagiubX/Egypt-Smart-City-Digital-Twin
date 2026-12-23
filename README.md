@@ -22,6 +22,13 @@
 
 A weather app tells you the temperature. Geo Weather divides Nasr City into 411 map zones and asks which ones are more exposed when it rains or gets hot, why, and which route avoids the worst of it. It combines open maps, live forecasts and satellite temperature data.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/animated/route-dark.svg" />
+    <img src="docs/animated/route-light.svg" alt="Rain falls over real Nasr City zones. The usual route crosses 90 high-risk road segments and the safer one 57." width="100%" />
+  </picture>
+</p>
+
 > [!IMPORTANT]
 > This prototype estimates relative risk for study and planning. It is not an official weather warning or an emergency dispatch system.
 
@@ -50,6 +57,14 @@ A weather app tells you the temperature. Geo Weather divides Nasr City into 411 
     </td>
   </tr>
 </table>
+
+### Explore the two routes
+
+Drag and zoom the map, and click a line to see its details. These are the saved example routes for the rain of 13 March 2020. The red one is the usual route and the green one is the safer one.
+
+```geojson
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Usual route: 6.5 km, 90 high-risk segments","stroke":"#dc2626","stroke-width":5,"stroke-opacity":0.85},"geometry":{"type":"LineString","coordinates":[[31.37862,30.0664],[31.37872,30.06619],[31.37923,30.06632],[31.37963,30.06643],[31.37975,30.06617],[31.38024,30.06644],[31.38048,30.06652],[31.38073,30.0666],[31.38082,30.06617],[31.38085,30.06608],[31.38093,30.06576],[31.38103,30.06551],[31.38111,30.06532],[31.38115,30.06526],[31.38138,30.06484],[31.38154,30.06456],[31.38104,30.06405],[31.38066,30.06364],[31.38014,30.06302],[31.38002,30.06287],[31.37966,30.06257],[31.37911,30.06264],[31.37907,30.06259],[31.37865,30.06211],[31.37767,30.06105],[31.37732,30.0608],[31.37711,30.06069],[31.37711,30.06052],[31.37659,30.05996],[31.37545,30.05875],[31.3752,30.05845],[31.37486,30.05809],[31.37456,30.05786],[31.37218,30.05753],[31.36951,30.05723],[31.36925,30.0572],[31.36917,30.05719],[31.36894,30.05717],[31.36698,30.05695],[31.36477,30.0567],[31.36458,30.05668],[31.36255,30.05647],[31.36244,30.05646],[31.36048,30.05623],[31.35989,30.05623],[31.35949,30.05619],[31.35862,30.0561],[31.35795,30.05603],[31.35754,30.05613],[31.35758,30.05662],[31.35773,30.05802],[31.35777,30.05836],[31.35781,30.05877],[31.35798,30.06034],[31.35803,30.06079],[31.35809,30.0614],[31.35811,30.06164],[31.3582,30.06297],[31.35819,30.06335],[31.35817,30.06356],[31.35811,30.06438],[31.35792,30.0653],[31.35783,30.06569],[31.35771,30.06609],[31.35736,30.06703],[31.35721,30.06736],[31.35699,30.06785],[31.35695,30.06793],[31.35483,30.07097],[31.35468,30.07113],[31.35412,30.07139],[31.35389,30.07127],[31.35233,30.07065],[31.35165,30.07047],[31.35104,30.07034],[31.35056,30.07026],[31.34997,30.0702],[31.34954,30.07015],[31.34915,30.07011],[31.3486,30.07011],[31.34843,30.07148],[31.34838,30.07207],[31.34827,30.0733],[31.34807,30.07328],[31.34818,30.07215],[31.34822,30.07179],[31.34828,30.07111],[31.34841,30.0701],[31.3485,30.06945],[31.34865,30.0683],[31.34867,30.06814]]}},{"type":"Feature","properties":{"name":"Safer route: 5.9 km, 57 high-risk segments","stroke":"#15803d","stroke-width":5,"stroke-opacity":0.85},"geometry":{"type":"LineString","coordinates":[[31.37862,30.0664],[31.37847,30.0667],[31.37845,30.06673],[31.37817,30.0666],[31.37778,30.06644],[31.37718,30.06624],[31.37686,30.06616],[31.37587,30.06594],[31.37582,30.06612],[31.37527,30.06599],[31.37488,30.06592],[31.37488,30.06644],[31.37262,30.06883],[31.37229,30.06908],[31.3697,30.06776],[31.36883,30.06607],[31.36835,30.06612],[31.36791,30.06615],[31.36767,30.06598],[31.36672,30.06586],[31.36616,30.0658],[31.36552,30.06574],[31.36492,30.06565],[31.36194,30.065],[31.36185,30.06501],[31.36099,30.06511],[31.36069,30.06526],[31.36024,30.06605],[31.36041,30.06809],[31.36043,30.06837],[31.36093,30.07228],[31.36077,30.0723],[31.36027,30.06791],[31.36007,30.06771],[31.35695,30.06793],[31.35483,30.07097],[31.35468,30.07113],[31.35412,30.07139],[31.35389,30.07127],[31.35233,30.07065],[31.35165,30.07047],[31.35104,30.07034],[31.35056,30.07026],[31.34997,30.0702],[31.34954,30.07015],[31.34915,30.07011],[31.3486,30.07011],[31.34843,30.07148],[31.34838,30.07207],[31.34827,30.0733],[31.34807,30.07328],[31.34818,30.07215],[31.34822,30.07179],[31.34828,30.07111],[31.34841,30.0701],[31.3485,30.06945],[31.34865,30.0683],[31.34867,30.06814]]}},{"type":"Feature","properties":{"name":"Start","marker-color":"#1b1f24"},"geometry":{"type":"Point","coordinates":[31.37862,30.0664]}},{"type":"Feature","properties":{"name":"Hospital","marker-color":"#0e74b8"},"geometry":{"type":"Point","coordinates":[31.34867,30.06814]}}]}
+```
 
 ## Model results
 
@@ -121,7 +136,9 @@ python -m uvicorn backend.app.main:app --port 8000
 
 Open <http://127.0.0.1:8000/> for the dashboard, or <http://127.0.0.1:8000/docs> for the API. The map background and live weather need an internet connection.
 
-### Work on the frontend
+<details>
+<summary><b>Work on the frontend</b></summary>
+<br />
 
 Keep the backend running and start Vite in a second terminal for live reload:
 
@@ -133,7 +150,11 @@ npm run dev
 
 If the frontend runs on another address, add that address to `CORS_ORIGINS`.
 
-### Run the tests
+</details>
+
+<details>
+<summary><b>Run the tests</b></summary>
+<br />
 
 ```bash
 python -m pytest backend/app/tests
@@ -141,6 +162,8 @@ cd frontend && npm test
 ```
 
 The backend tests rewrite a few saved output files, so run `git status` before you commit.
+
+</details>
 
 ## Limitations
 
