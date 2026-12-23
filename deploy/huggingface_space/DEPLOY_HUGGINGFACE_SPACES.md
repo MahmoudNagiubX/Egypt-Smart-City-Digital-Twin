@@ -56,7 +56,7 @@ This guide provides step-by-step instructions for deploying the Geo Weather syst
    * Heat Health Status: `https://huggingface.co/spaces/<your-username>/geo-weather/api/weather-impact/heat/health`
 
 10. **Record the Final Link:**
-    Add the live URL to your [LIVE_APPLICATION_URL.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/deliverables/LIVE_APPLICATION_URL.md) file.
+    Add the live URL to your [LIVE_APPLICATION_URL.md](../../deliverables/LIVE_APPLICATION_URL.md) file.
 
 ---
 

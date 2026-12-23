@@ -46,7 +46,7 @@ This report outlines the deployment staging, build confirmations, and configurat
 2. In Render dashboard, select **New Web Service** and connect the repository.
 3. Configure target branch: `feature/nasr-city-weather-impact-module`.
 4. Set Dockerfile path: `Dockerfile.deploy`.
-5. Deploy and monitor logs. Once live, copy onrender URL and stage it inside [LIVE_APPLICATION_URL.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/deliverables/LIVE_APPLICATION_URL.md).
+5. Deploy and monitor logs. Once live, copy onrender URL and stage it inside [LIVE_APPLICATION_URL.md](../../../../../deliverables/LIVE_APPLICATION_URL.md).
 
 ---
 

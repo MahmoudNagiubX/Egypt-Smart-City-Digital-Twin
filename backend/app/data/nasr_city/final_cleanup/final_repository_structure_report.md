@@ -78,7 +78,7 @@ Staged correctly in the root folder under `deliverables/` along with `DELIVERABL
 ---
 
 ## 4. Final Staging Tasks (Manual Steps Remaining)
-1. Capture slides/screenshots following [screenshot_checklist.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/backend/app/data/nasr_city/final_demo_package/screenshot_checklist.md). Place assets in `deliverables/presentation/`.
-2. Record the 12-step walkthrough video following [demo_flow.md](file:///C:/Users/mahmo/Documents/Smart%20Digital%20Twin/backend/app/data/nasr_city/final_demo_package/demo_flow.md) and save inside `deliverables/video_demo/`.
+1. Capture slides/screenshots following [screenshot_checklist.md](../final_demo_package/screenshot_checklist.md). Place assets in `deliverables/presentation/`.
+2. Record the 12-step walkthrough video following [demo_flow.md](../final_demo_package/demo_flow.md) and save inside `deliverables/video_demo/`.
 3. Compress the project folder (excluding `.venv` and `node_modules`) and place inside `deliverables/source_code_zip/`.
 4. Staged contribution sheets in `deliverables/team_excel/`.
